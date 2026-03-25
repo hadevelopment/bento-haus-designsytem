@@ -1,0 +1,45 @@
+{
+  "triada": {
+    "comment": "Bauhaus primary triad — ONLY these three accent colors. No greens, no purples.",
+    "red":    "#E63946",
+    "blue":   "#0055FF",
+    "yellow": "#FFB703"
+  },
+  "redVariants": {
+    "primary":           "#E63946",
+    "primaryContainer":  "#c92134",
+    "primaryFixed":      "#ffdad8"
+  },
+  "blueVariants": {
+    "secondary":              "#0055FF",
+    "secondaryContainer":     "#0356ff",
+    "onSecondaryContainer":   "#e4e7ff"
+  },
+  "yellowVariants": {
+    "tertiary":          "#FFB703",
+    "tertiaryContainer": "#886000"
+  },
+  "surfaces": {
+    "comment": "No-Line Rule: depth through tonal stacking, never hard borders.",
+    "surface":                   "#fcf9f8",
+    "surfaceContainerLowest":    "#ffffff",
+    "surfaceContainerLow":       "#f6f3f2",
+    "surfaceContainer":          "#f0eded",
+    "surfaceContainerHigh":      "#eae7e7",
+    "surfaceContainerHighest":   "#e5e2e1",
+    "surfaceDim":                "#dcd9d9"
+  },
+  "functional": {
+    "onSurface":          "#1a1a1a",
+    "onSurfaceVariant":   "#434656",
+    "outline":            "#737688",
+    "outlineVariant":     "#c3c5d9",
+    "black":              "#1a1a1a",
+    "white":              "#ffffff"
+  },
+  "semantic": {
+    "destructive":           "#ba1a1a",
+    "destructiveContainer":  "#ffdad6",
+    "success":               "#1a6b3c"
+  }
+}

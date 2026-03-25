@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@theme {
+  /* ══════════════════════════════════════════════════════════
+     SURFACE HIERARCHY — The No-Line Rule
+     Depth is created through tonal stacking, never hard borders.
+     Think of it as stacking sheets of heavy-weight cotton paper.
+     Base → Low → Container → High → Highest = physical depth.
+  ══════════════════════════════════════════════════════════ */
+  --color-surface:                   #fcf9f8; /* Base layer */
+  --color-surface-bright:            #fcf9f8;
+  --color-surface-dim:               #dcd9d9;
+  --color-surface-container-lowest:  #ffffff; /* Floating elements, cards */
+  --color-surface-container-low:     #f6f3f2; /* Section backgrounds */
+  --color-surface-container:         #f0eded; /* Subtle sections */
+  --color-surface-container-high:    #eae7e7; /* Input fills */
+  --color-surface-container-highest: #e5e2e1; /* Pressed states */
+
+  /* ══════════════════════════════════════════════════════════
+     BAUHAUS TRIAD — Three Primary Truths
+     Red: Conflict & Action  |  Blue: Structure & Logic  |  Yellow: Light & Attention
+     Rule: Never introduce green or purple — it breaks the Bauhaus logic.
+  ══════════════════════════════════════════════════════════ */
+  --color-primary:            #E63946;
+  --color-primary-foreground: #ffffff;
+  --color-primary-container:  #c92134; /* Gradient stop for "lit-from-within" CTAs */
+  --color-primary-fixed:      #ffdad8;
+
+  --color-secondary:              #0055FF;
+  --color-secondary-foreground:   #ffffff;
+  --color-secondary-container:    #0356ff;
+  --color-on-secondary-container: #e4e7ff;
+
+  --color-tertiary:            #FFB703;
+  --color-tertiary-foreground: #271900;
+  --color-tertiary-container:  #886000;
+
+  /* ══════════════════════════════════════════════════════════
+     SURFACE ROLES — On-surface & Outline tokens
+  ══════════════════════════════════════════════════════════ */
+  --color-on-surface:         #1a1a1a;
+  --color-on-surface-variant: #434656;
+  --color-outline:            #737688;
+  --color-outline-variant:    #c3c5d9;
+
+  /* ══════════════════════════════════════════════════════════
+     LEGACY COMPAT — Shadcn / Radix pattern tokens
+  ══════════════════════════════════════════════════════════ */
+  --color-background:          var(--color-surface);
+  --color-foreground:          #1a1a1a;
+  --color-border:              transparent; /* No-Line Rule: use tonal shifts */
+  --color-input:               var(--color-surface-container-high);
+  --color-ring:                #0055FF;
+  --color-popover:             var(--color-surface-container-lowest);
+  --color-popover-foreground:  #1a1a1a;
+  --color-card:                var(--color-surface-container-lowest);
+  --color-card-foreground:     #1a1a1a;
+  --color-muted:               var(--color-surface-container);
+  --color-muted-foreground:    var(--color-outline);
+  --color-accent:              var(--color-surface-container-high);
+  --color-accent-foreground:   #1a1a1a;
+
+  /* Semantic status */
+  --color-destructive:            #ba1a1a;
+  --color-destructive-foreground: #ffffff;
+  --color-success:                #1a6b3c;
+  --color-success-foreground:     #ffffff;
+  --color-warning:                var(--color-tertiary);
+  --color-warning-foreground:     var(--color-tertiary-foreground);
+  --color-info:                   var(--color-secondary);
+  --color-info-foreground:        var(--color-secondary-foreground);
+
+  /* Error tokens */
+  --color-error:           #ba1a1a;
+  --color-error-foreground: #ffffff;
+  --color-error-container:  #ffdad6;
+
+  /* ══════════════════════════════════════════════════════════
+     TYPOGRAPHY — Two Voices, One Architecture
+     Space Grotesk: Display voice (geometric, Bauhaus structure)
+     Inter:         Functional voice (legible, neutral clarity)
+     Rule: Use -2% letter-spacing on headlines for dense Bauhaus block.
+  ══════════════════════════════════════════════════════════ */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body:    'Inter', sans-serif;
+
+  /* ══════════════════════════════════════════════════════════
+     RADIUS — The Geometry of Intent
+     sharp (0) → md (0.75rem) → bento (1.5rem) → full pill
+     Industrial elements stay sharp. Bento cards get the signature curve.
+  ══════════════════════════════════════════════════════════ */
+  --radius:       0rem;      /* Industrial default: zero tolerance */
+  --radius-md:    0.75rem;   /* Buttons: intentional softness */
+  --radius-bento: 1.5rem;    /* Bento cards: the "Modernist" signature */
+  --radius-chip:  9999px;    /* Chips/Tags: full pill geometry */
+
+  /* ══════════════════════════════════════════════════════════
+     SPACING — "The Silence" Scale
+     Empty space is not wasted space. Double when in doubt.
+  ══════════════════════════════════════════════════════════ */
+  --v01-spacing: 0.5rem;   /* 8px base unit */
+  --v01-border:  4px;      /* Industrial border thickness */
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   CUSTOM UTILITIES — Bauhaus-Bento Toolkit
+══════════════════════════════════════════════════════════ */
+
+/* Glassmorphism — for floating navbars, overlays, modals
+   The gallery-light interior of a Bauhaus building. */
+@utility glass {
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Ambient Shadow — depth is FELT, not seen
+   Rule: If you can clearly see the shadow, it is too heavy. */
+@utility shadow-ambient {
+  box-shadow: 0 4px 24px rgba(28, 27, 27, 0.04);
+}
+
+@utility shadow-ambient-md {
+  box-shadow: 0 8px 32px rgba(28, 27, 27, 0.05);
+}
+
+@utility shadow-ambient-lg {
+  box-shadow: 0 12px 48px rgba(28, 27, 27, 0.07);
+}
+
+/* Ghost Border — accessibility fallback for containment
+   Token: outline-variant (#c3c5d9) at 15% opacity.
+   STRICTLY FORBIDDEN: 100% opaque, high-contrast borders. */
+@utility border-ghost {
+  border: 1px solid rgba(195, 197, 217, 0.18);
+}
+
+/* Gradient CTA — "lit-from-within" primary action
+   A 45° gradient from primary red to its deeper container tone. */
+@utility gradient-primary {
+  background: linear-gradient(45deg, #E63946, #c92134);
+}
+
+/* Surface tint overlay for interactive hover states */
+@utility surface-tint {
+  background-color: rgba(230, 57, 70, 0.04);
+}
+
+/* Container */
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   BASE STYLES
+══════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  @apply border-border outline-ring/50;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+/* Display voice: Space Grotesk anchors all headlines.
+   Tight tracking creates the "dense Bauhaus block" of text. */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Bauhaus Selection — Yellow highlight (Tertiary = Attention = Light) */
+::selection {
+  background-color: var(--color-tertiary);
+  color: var(--color-tertiary-foreground);
+}
+
+/* Smooth focus rings using secondary (blue) */
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}

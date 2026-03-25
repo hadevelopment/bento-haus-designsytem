@@ -1,0 +1,72 @@
+{
+  "name": "@bauhaus-ui/core",
+  "version": "1.0.0",
+  "description": "Radical Bauhaus Design System for industrial-grade applications",
+  "author": "Antigravity Architects",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "main": "./dist/bauhaus-ui.umd.cjs",
+  "module": "./dist/bauhaus-ui.js",
+  "types": "./dist/library.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/bauhaus-ui.js",
+      "require": "./dist/bauhaus-ui.umd.cjs",
+      "types": "./dist/library.d.ts"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "run-p build:lib",
+    "build:lib": "vite build",
+    "preview": "vite preview",
+    "type-check": "vue-tsc --build",
+    "lint": "run-s lint:*",
+    "lint:oxlint": "oxlint . --fix",
+    "lint:eslint": "eslint . --fix --cache",
+    "format": "prettier --write --experimental-cli src/"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "lucide-vue-next": "^1.0.0",
+    "pinia": "^3.0.4",
+    "radix-vue": "^1.9.17",
+    "vue": "^3.5.30",
+    "vue-router": "^5.0.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.2",
+    "@tsconfig/node24": "^24.0.4",
+    "@types/node": "^24.12.0",
+    "@vitejs/plugin-vue": "^6.0.4",
+    "@vue/eslint-config-typescript": "^14.7.0",
+    "@vue/tsconfig": "^0.9.0",
+    "autoprefixer": "^10.4.27",
+    "clsx": "^2.1.1",
+    "eslint": "^10.0.3",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-oxlint": "~1.51.0",
+    "eslint-plugin-vue": "~10.8.0",
+    "jiti": "^2.6.1",
+    "npm-run-all2": "^8.0.4",
+    "oxlint": "~1.51.0",
+    "postcss": "^8.5.8",
+    "prettier": "3.8.1",
+    "tailwind-merge": "^3.5.0",
+    "tailwindcss": "^4.2.2",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1",
+    "vite-plugin-dts": "^4.5.4",
+    "vite-plugin-vue-devtools": "^8.0.7",
+    "vue-tsc": "^3.2.5"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}
