@@ -192,7 +192,7 @@ const dropdownItems = [
                         </div>
                         <div v-if="comp.n === 'AppBadge'" class="flex gap-4">
                             <AppBadge variant="destructive">Alert</AppBadge>
-                            <AppBadge variant="yellow">Sync</AppBadge>
+                            <AppBadge variant="warning">Sync</AppBadge>
                         </div>
                         <div v-if="comp.n === 'AppCard'" class="w-full">
                             <AppCard variant="blue" class="h-32 flex items-center justify-center font-black">Geometric Carrier</AppCard>
