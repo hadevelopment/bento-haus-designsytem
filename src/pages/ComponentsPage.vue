@@ -51,7 +51,7 @@ const route = useRoute()
     <!-- Showcase Header (Industrial Lab) -->
     <header class="border-b-[16px] border-primary pb-24 space-y-12">
       <div class="flex items-center gap-6">
-          <AppBadge variant="yellow">Showcase V-01</AppBadge>
+          <AppBadge variant="warning">Showcase V-01</AppBadge>
           <span class="text-[11px] font-black uppercase tracking-[0.5em] opacity-40 italic">System Component Gallery</span>
       </div>
       <h1 class="text-[14rem] font-black uppercase tracking-tighter leading-[0.75] italic">Component <br/> Showcase.</h1>
@@ -162,7 +162,7 @@ const route = useRoute()
                  <div class="grid grid-cols-2 gap-8">
                     <div v-for="b in ([
                         {l: 'Active Node', v: 'default' as const},
-                        {l: 'Review Cluster', v: 'yellow' as const},
+                        {l: 'Review Cluster', v: 'warning' as const},
                         {l: 'System Alert', v: 'destructive' as const},
                         {l: 'Archive State', v: 'secondary' as const}
                     ] as const)" :key="b.l" class="space-y-4 p-4 border-2 border-primary/5 hover:border-primary transition-colors">

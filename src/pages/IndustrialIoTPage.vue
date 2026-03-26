@@ -28,7 +28,7 @@ const machines = [
             <AppButton to="/solutions" intent="ghost" size="sm" :leftIcon="ArrowLeft" class="px-0 opacity-40 hover:opacity-100 italic">Solutions Cluster</AppButton>
             <h1 class="text-[12rem] font-black uppercase tracking-tighter leading-[0.8] italic text-[#FFD200]">Ind <br/> IOT.</h1>
              <div class="flex items-center gap-6 pt-4">
-                <AppBadge variant="yellow">Operational Sync</AppBadge>
+                <AppBadge variant="warning">Operational Sync</AppBadge>
                 <span class="text-[10px] font-black uppercase tracking-[0.5em] opacity-40 italic">Industrial Cluster Control</span>
             </div>
         </div>
@@ -83,7 +83,7 @@ const machines = [
                     <p class="text-2xl font-black uppercase tracking-tight italic opacity-40 max-w-2xl">Real-time modular orchestration across all industrial clusters.</p>
                 </div>
                 <div class="flex gap-4">
-                    <AppBadge variant="yellow">V-01 Protocol Master</AppBadge>
+                    <AppBadge variant="warning">V-01 Protocol Master</AppBadge>
                     <Box :size="48" class="opacity-20" />
                 </div>
             </div>

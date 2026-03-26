@@ -2,14 +2,14 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 // === CORE PAGES ===
 import LandingPage       from '@/pages/LandingPage.vue'
-import PhilosophyPage    from '@/pages/PhilosophyPage.vue'
+import StyleGuidePage    from '@/pages/StyleGuidePage.vue'
 import ComponentsPage    from '@/pages/ComponentsPage.vue'
-import UseCasesPage      from '@/pages/UseCasesPage.vue'
+import SolutionsPage      from '@/pages/SolutionsPage.vue'
 
 // === USE CASES ===
 import CRMDashboard         from '@/pages/CRMDashboard.vue'
-import EcommercePage        from '@/pages/EcommercePage.vue'
-import ProjectsPage         from '@/pages/ProjectsPage.vue'
+import IndustrialIoTPage    from '@/pages/IndustrialIoTPage.vue'
+import DevInfraPage         from '@/pages/DevInfraPage.vue'
 import FintechPage          from '@/pages/FintechPage.vue'
 import CreativeStudioPage   from '@/pages/CreativeStudioPage.vue'
 
@@ -26,7 +26,7 @@ const router = createRouter({
     {
       path: '/philosophy',
       name: 'philosophy',
-      component: PhilosophyPage,
+      component: StyleGuidePage,
     },
     {
       path: '/components',
@@ -36,7 +36,7 @@ const router = createRouter({
     {
       path: '/use-cases',
       name: 'use-cases',
-      component: UseCasesPage,
+      component: SolutionsPage,
     },
 
     // ── Use Cases ─────────────────────────────────────
@@ -48,12 +48,12 @@ const router = createRouter({
     {
       path: '/use-cases/ecommerce',
       name: 'ecommerce',
-      component: EcommercePage,
+      component: IndustrialIoTPage,
     },
     {
       path: '/use-cases/projects',
       name: 'projects',
-      component: ProjectsPage,
+      component: DevInfraPage,
     },
     {
       path: '/use-cases/fintech',

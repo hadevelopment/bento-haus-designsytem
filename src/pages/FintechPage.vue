@@ -121,7 +121,7 @@ const transactions = [
                             <td class="p-8 italic">{{ t.id }}</td>
                             <td class="p-8 text-2xl font-black italic tracking-tighter transition-transform group-hover:translate-x-2 duration-300">{{ t.amount }}</td>
                             <td class="p-8">
-                                <AppBadge :variant="t.status === 'verified' ? 'default' : 'yellow'" size="sm">{{ t.type }}</AppBadge>
+                                <AppBadge :variant="t.status === 'verified' ? 'default' : 'warning'" size="sm">{{ t.type }}</AppBadge>
                             </td>
                             <td class="p-8 text-right">
                                 <div class="flex justify-end gap-2">

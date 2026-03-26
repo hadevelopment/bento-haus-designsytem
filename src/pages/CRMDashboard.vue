@@ -38,7 +38,7 @@ const tabItems = [
 const projects = [
   { id: 'PRJ-101', name: 'Bauhaus Identity', status: 'In Progress', progress: 65, aiScore: 92, badge: 'default' as const },
   { id: 'PRJ-102', name: 'Industrial IOT Hub', status: 'Analysis', progress: 12, aiScore: 78, badge: 'secondary' as const },
-  { id: 'PRJ-103', name: 'Fintech V-01 Core', status: 'Review', progress: 95, aiScore: 98, badge: 'yellow' as const },
+  { id: 'PRJ-103', name: 'Fintech V-01 Core', status: 'Review', progress: 95, aiScore: 98, badge: 'warning' as const },
   { id: 'PRJ-104', name: 'Geometric Pattern Gen', status: 'Alert', progress: 5, aiScore: 84, badge: 'destructive' as const }
 ]
 
