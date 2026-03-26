@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed, useId } from 'vue'
 import { cn } from '@/shared/lib/utils'
 
 /**
@@ -32,6 +33,20 @@ const props = withDefaults(defineProps<AppInputProps>(), {
 const emit = defineEmits<{
     'update:modelValue': [value: string]
 }>()
+
+const inputId = useId()
+const hintId = computed(() => `${inputId}-hint`)
+const errorId = computed(() => `${inputId}-error`)
+
+const ariaDescribedBy = computed(() => {
+    const ids = []
+    if (props.error) {
+        ids.push(errorId.value)
+    } else if (props.hint) {
+        ids.push(hintId.value)
+    }
+    return ids.length > 0 ? ids.join(' ') : undefined
+})
 </script>
 
 <template>
@@ -40,6 +55,7 @@ const emit = defineEmits<{
         <!-- Bauhaus Label: uppercase, tracked, architectural -->
         <label
             v-if="label"
+            :for="inputId"
             class="text-[10px] font-black uppercase tracking-[0.1rem] text-on-surface-variant"
         >
             {{ label }}
@@ -47,10 +63,13 @@ const emit = defineEmits<{
 
         <!-- Input: filled surface, no borders, ghost focus ring -->
         <input
+            :id="inputId"
             :type="type"
             :placeholder="placeholder"
             :value="modelValue"
             :disabled="disabled"
+            :aria-describedby="ariaDescribedBy"
+            :aria-invalid="!!error"
             @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
             :class="cn(
                 'w-full bg-surface-container-high px-4 py-3',
@@ -68,6 +87,7 @@ const emit = defineEmits<{
         <!-- Hint text — muted, functional -->
         <span
             v-if="hint && !error"
+            :id="hintId"
             class="text-[10px] font-medium uppercase tracking-widest text-on-surface-variant/60"
         >
             {{ hint }}
@@ -76,6 +96,8 @@ const emit = defineEmits<{
         <!-- Error: Bauhaus Red, italic, definitive -->
         <span
             v-if="error"
+            :id="errorId"
+            aria-live="polite"
             class="text-[10px] font-black uppercase tracking-widest text-destructive italic"
         >
             {{ error }}
