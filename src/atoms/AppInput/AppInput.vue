@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useId } from 'vue'
 import { cn } from '@/shared/lib/utils'
 
 /**
@@ -21,10 +22,10 @@ interface AppInputProps {
     hint?: string;
     error?: string;
     disabled?: boolean;
-    class?: any;
+    class?: string | string[] | Record<string, boolean>;
 }
 
-const props = withDefaults(defineProps<AppInputProps>(), {
+withDefaults(defineProps<AppInputProps>(), {
     type: 'text',
     disabled: false,
 })
@@ -32,6 +33,8 @@ const props = withDefaults(defineProps<AppInputProps>(), {
 const emit = defineEmits<{
     'update:modelValue': [value: string]
 }>()
+
+const id = useId()
 </script>
 
 <template>
@@ -40,6 +43,7 @@ const emit = defineEmits<{
         <!-- Bauhaus Label: uppercase, tracked, architectural -->
         <label
             v-if="label"
+            :for="id"
             class="text-[10px] font-black uppercase tracking-[0.1rem] text-on-surface-variant"
         >
             {{ label }}
@@ -47,10 +51,16 @@ const emit = defineEmits<{
 
         <!-- Input: filled surface, no borders, ghost focus ring -->
         <input
+            :id="id"
             :type="type"
             :placeholder="placeholder"
             :value="modelValue"
             :disabled="disabled"
+            :aria-describedby="cn(
+                hint && !error && `${id}-hint`,
+                error && `${id}-error`
+            ) || undefined"
+            :aria-invalid="!!error"
             @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
             :class="cn(
                 'w-full bg-surface-container-high px-4 py-3',
@@ -68,6 +78,7 @@ const emit = defineEmits<{
         <!-- Hint text — muted, functional -->
         <span
             v-if="hint && !error"
+            :id="`${id}-hint`"
             class="text-[10px] font-medium uppercase tracking-widest text-on-surface-variant/60"
         >
             {{ hint }}
@@ -76,6 +87,7 @@ const emit = defineEmits<{
         <!-- Error: Bauhaus Red, italic, definitive -->
         <span
             v-if="error"
+            :id="`${id}-error`"
             class="text-[10px] font-black uppercase tracking-widest text-destructive italic"
         >
             {{ error }}
