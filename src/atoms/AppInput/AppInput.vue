@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useId } from 'vue'
 import { cn } from '@/shared/lib/utils'
 
 /**
@@ -24,7 +25,7 @@ interface AppInputProps {
     class?: any;
 }
 
-const props = withDefaults(defineProps<AppInputProps>(), {
+withDefaults(defineProps<AppInputProps>(), {
     type: 'text',
     disabled: false,
 })
@@ -32,6 +33,10 @@ const props = withDefaults(defineProps<AppInputProps>(), {
 const emit = defineEmits<{
     'update:modelValue': [value: string]
 }>()
+
+const inputId = useId()
+const hintId = useId()
+const errorId = useId()
 </script>
 
 <template>
@@ -40,6 +45,7 @@ const emit = defineEmits<{
         <!-- Bauhaus Label: uppercase, tracked, architectural -->
         <label
             v-if="label"
+            :for="inputId"
             class="text-[10px] font-black uppercase tracking-[0.1rem] text-on-surface-variant"
         >
             {{ label }}
@@ -47,10 +53,16 @@ const emit = defineEmits<{
 
         <!-- Input: filled surface, no borders, ghost focus ring -->
         <input
+            :id="inputId"
             :type="type"
             :placeholder="placeholder"
             :value="modelValue"
             :disabled="disabled"
+            :aria-invalid="!!error"
+            :aria-describedby="cn(
+                hint && !error && hintId,
+                error && errorId
+            )"
             @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
             :class="cn(
                 'w-full bg-surface-container-high px-4 py-3',
@@ -68,6 +80,7 @@ const emit = defineEmits<{
         <!-- Hint text — muted, functional -->
         <span
             v-if="hint && !error"
+            :id="hintId"
             class="text-[10px] font-medium uppercase tracking-widest text-on-surface-variant/60"
         >
             {{ hint }}
@@ -76,6 +89,7 @@ const emit = defineEmits<{
         <!-- Error: Bauhaus Red, italic, definitive -->
         <span
             v-if="error"
+            :id="errorId"
             class="text-[10px] font-black uppercase tracking-widest text-destructive italic"
         >
             {{ error }}
