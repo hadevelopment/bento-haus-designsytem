@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useId, computed } from 'vue'
 import { cn } from '@/shared/lib/utils'
 
 /**
@@ -13,6 +14,11 @@ import { cn } from '@/shared/lib/utils'
  *      This is the Bauhaus editorial typographic identity.
  *   4. ERROR STATE: Filled with destructive tint + ambient red shadow.
  */
+
+defineOptions({
+    inheritAttrs: false
+})
+
 interface AppInputProps {
     modelValue?: string;
     placeholder?: string;
@@ -21,7 +27,7 @@ interface AppInputProps {
     hint?: string;
     error?: string;
     disabled?: boolean;
-    class?: any;
+    class?: string | Record<string, boolean> | (string | Record<string, boolean>)[];
 }
 
 const props = withDefaults(defineProps<AppInputProps>(), {
@@ -32,14 +38,26 @@ const props = withDefaults(defineProps<AppInputProps>(), {
 const emit = defineEmits<{
     'update:modelValue': [value: string]
 }>()
+
+const inputId = useId()
+const hintId = useId()
+const errorId = useId()
+
+const ariaDescribedBy = computed(() => {
+    const ids = []
+    if (props.error) ids.push(errorId)
+    else if (props.hint) ids.push(hintId)
+    return ids.length > 0 ? ids.join(' ') : undefined
+})
 </script>
 
 <template>
-    <div :class="cn('flex flex-col gap-2 w-full', $props.class)">
+    <div :class="cn('flex flex-col gap-2 w-full', props.class)">
 
         <!-- Bauhaus Label: uppercase, tracked, architectural -->
         <label
             v-if="label"
+            :for="inputId"
             class="text-[10px] font-black uppercase tracking-[0.1rem] text-on-surface-variant"
         >
             {{ label }}
@@ -47,10 +65,14 @@ const emit = defineEmits<{
 
         <!-- Input: filled surface, no borders, ghost focus ring -->
         <input
+            v-bind="$attrs"
+            :id="inputId"
             :type="type"
             :placeholder="placeholder"
             :value="modelValue"
             :disabled="disabled"
+            :aria-describedby="ariaDescribedBy"
+            :aria-invalid="!!error"
             @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
             :class="cn(
                 'w-full bg-surface-container-high px-4 py-3',
@@ -68,6 +90,7 @@ const emit = defineEmits<{
         <!-- Hint text — muted, functional -->
         <span
             v-if="hint && !error"
+            :id="hintId"
             class="text-[10px] font-medium uppercase tracking-widest text-on-surface-variant/60"
         >
             {{ hint }}
@@ -76,6 +99,7 @@ const emit = defineEmits<{
         <!-- Error: Bauhaus Red, italic, definitive -->
         <span
             v-if="error"
+            :id="errorId"
             class="text-[10px] font-black uppercase tracking-widest text-destructive italic"
         >
             {{ error }}
