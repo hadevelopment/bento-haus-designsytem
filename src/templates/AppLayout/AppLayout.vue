@@ -21,67 +21,61 @@ import { cn } from '@/shared/lib/utils'
  *   Major section separations use 88px+ (gap-22 or gap-24).
  */
 interface AppLayoutProps {
-    class?:    string;
-    bento?:    boolean;   // Enables "The Silence" gap between sections (default: true)
-    glass?:    boolean;   // Header uses glassmorphism (default: true)
-    contained?: boolean;  // Constrains content to max-w-[1440px] (default: true)
+  class?: string
+  bento?: boolean // Enables "The Silence" gap between sections (default: true)
+  glass?: boolean // Header uses glassmorphism (default: true)
+  contained?: boolean // Constrains content to max-w-[1440px] (default: true)
 }
 
 const props = withDefaults(defineProps<AppLayoutProps>(), {
-    bento:     true,
-    glass:     true,
-    contained: true,
+  bento: true,
+  glass: true,
+  contained: true,
 })
 </script>
 
 <template>
-    <!-- Base surface — the gallery floor -->
-    <div
-        :class="cn(
-            'min-h-screen bg-surface text-on-surface',
-            $props.class
-        )"
+  <!-- Base surface — the gallery floor -->
+  <div :class="cn('min-h-screen bg-surface text-on-surface', $props.class)">
+    <!-- Glassmorphism Header — floats above the surface -->
+    <header
+      v-if="$slots.header"
+      :class="
+        cn(
+          'sticky top-0 z-50 w-full',
+          'px-6 md:px-12 lg:px-16 py-4',
+          glass ? 'glass' : 'bg-surface-container-lowest',
+          'border-b border-ghost',
+          'flex items-center justify-between',
+        )
+      "
     >
-        <!-- Glassmorphism Header — floats above the surface -->
-        <header
-            v-if="$slots.header"
-            :class="cn(
-                'sticky top-0 z-50 w-full',
-                'px-6 md:px-12 lg:px-16 py-4',
-                glass ? 'glass' : 'bg-surface-container-lowest',
-                'border-b border-ghost',
-                'flex items-center justify-between'
-            )"
-        >
-            <slot name="header" />
-        </header>
+      <slot name="header" />
+    </header>
 
-        <!-- Main canvas — "The Silence" lives here -->
-        <main
-            :class="cn(
-                'w-full px-6 md:px-12 lg:px-16',
-                'py-12 md:py-16 lg:py-24',
-            )"
-        >
-            <div
-                :class="cn(
-                    'w-full mx-auto',
-                    contained && 'max-w-[1440px]',
-                    bento && 'flex flex-col gap-16 md:gap-24'
-                )"
-            >
-                <slot />
-            </div>
-        </main>
+    <!-- Main canvas — "The Silence" lives here -->
+    <main :class="cn('w-full px-6 md:px-12 lg:px-16', 'py-12 md:py-16 lg:py-24')">
+      <div
+        :class="
+          cn(
+            'w-full mx-auto',
+            contained && 'max-w-[1440px]',
+            bento && 'flex flex-col gap-16 md:gap-24',
+          )
+        "
+      >
+        <slot />
+      </div>
+    </main>
 
-        <!-- Footer — grounded, architectural -->
-        <footer
-            v-if="$slots.footer"
-            class="w-full border-t border-ghost px-6 md:px-12 lg:px-16 py-12 bg-surface-container-low"
-        >
-            <div :class="cn('w-full mx-auto', contained && 'max-w-[1440px]')">
-                <slot name="footer" />
-            </div>
-        </footer>
-    </div>
+    <!-- Footer — grounded, architectural -->
+    <footer
+      v-if="$slots.footer"
+      class="w-full border-t border-ghost px-6 md:px-12 lg:px-16 py-12 bg-surface-container-low"
+    >
+      <div :class="cn('w-full mx-auto', contained && 'max-w-[1440px]')">
+        <slot name="footer" />
+      </div>
+    </footer>
+  </div>
 </template>

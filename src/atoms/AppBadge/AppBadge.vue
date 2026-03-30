@@ -15,51 +15,51 @@ import { cva, type VariantProps } from 'class-variance-authority'
  *      Ghost border (outline-variant at 15%) only for the 'outline' variant.
  */
 const badgeVariants = cva(
-    // Base: pill shape, dense Bauhaus label typography
-    'inline-flex items-center px-3 py-1 text-[9px] font-black uppercase tracking-[0.2em] leading-none whitespace-nowrap rounded-full select-none transition-colors',
-    {
-        variants: {
-            variant: {
-                // DEFAULT — neutral, contained chip
-                default:     'bg-surface-container-high text-on-surface',
+  // Base: pill shape, dense Bauhaus label typography
+  'inline-flex items-center px-3 py-1 text-[9px] font-black uppercase tracking-[0.2em] leading-none whitespace-nowrap rounded-full select-none transition-colors',
+  {
+    variants: {
+      variant: {
+        // DEFAULT — neutral, contained chip
+        default: 'bg-surface-container-high text-on-surface',
 
-                // SELECTED — Secondary container (Bauhaus Blue accent for "active/selected")
-                selected:    'bg-secondary-container text-on-secondary-container',
+        // SELECTED — Secondary container (Bauhaus Blue accent for "active/selected")
+        selected: 'bg-secondary-container text-on-secondary-container',
 
-                // PRIMARY — Red filled (high-signal, action or critical state)
-                primary:     'bg-primary text-primary-foreground',
+        // PRIMARY — Red filled (high-signal, action or critical state)
+        primary: 'bg-primary text-primary-foreground',
 
-                // SECONDARY — Blue filled (structure, informational)
-                secondary:   'bg-secondary text-secondary-foreground',
+        // SECONDARY — Blue filled (structure, informational)
+        secondary: 'bg-secondary text-secondary-foreground',
 
-                // WARNING — Yellow filled (system attention)
-                warning:     'bg-tertiary text-tertiary-foreground',
+        // WARNING — Yellow filled (system attention)
+        warning: 'bg-tertiary text-tertiary-foreground',
 
-                // DESTRUCTIVE — Error/danger signal
-                destructive: 'bg-destructive text-destructive-foreground',
+        // DESTRUCTIVE — Error/danger signal
+        destructive: 'bg-destructive text-destructive-foreground',
 
-                // OUTLINE — Ghost containment (minimal presence)
-                outline:     'bg-transparent border-ghost text-on-surface hover:bg-surface-container',
+        // OUTLINE — Ghost containment (minimal presence)
+        outline: 'bg-transparent border-ghost text-on-surface hover:bg-surface-container',
 
-                // GHOST — Pure label, no chrome (Bauhaus restraint)
-                ghost:       'bg-transparent text-on-surface-variant',
-            },
-        },
-        defaultVariants: {
-            variant: 'default',
-        },
-    }
+        // GHOST — Pure label, no chrome (Bauhaus restraint)
+        ghost: 'bg-transparent text-on-surface-variant',
+      },
+    },
+    defaultVariants: {
+      variant: 'default',
+    },
+  },
 )
 
 interface Props {
-    variant?: VariantProps<typeof badgeVariants>['variant']
+  variant?: VariantProps<typeof badgeVariants>['variant']
 }
 
 defineProps<Props>()
 </script>
 
 <template>
-    <div :class="badgeVariants({ variant })">
-        <slot />
-    </div>
+  <div :class="badgeVariants({ variant })">
+    <slot />
+  </div>
 </template>

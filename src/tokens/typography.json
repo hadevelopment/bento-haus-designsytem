@@ -1,38 +1,38 @@
 {
   "fonts": {
     "display": "Space Grotesk, sans-serif",
-    "body":    "Inter, sans-serif",
+    "body": "Inter, sans-serif",
     "comment": "Two voices: Space Grotesk (geometric, Bauhaus structure) + Inter (legible, functional clarity)"
   },
   "scales": {
-    "display-lg":  "3.5rem",
-    "display-md":  "2.5rem",
-    "display-sm":  "2rem",
+    "display-lg": "3.5rem",
+    "display-md": "2.5rem",
+    "display-sm": "2rem",
     "headline-lg": "1.75rem",
     "headline-md": "1.5rem",
     "headline-sm": "1.25rem",
-    "title-lg":    "1rem",
-    "title-md":    "0.875rem",
-    "body-lg":     "1rem",
-    "body-md":     "0.875rem",
-    "body-sm":     "0.75rem",
-    "label-lg":    "0.75rem",
-    "label-md":    "0.6875rem",
-    "label-sm":    "0.625rem"
+    "title-lg": "1rem",
+    "title-md": "0.875rem",
+    "body-lg": "1rem",
+    "body-md": "0.875rem",
+    "body-sm": "0.75rem",
+    "label-lg": "0.75rem",
+    "label-md": "0.6875rem",
+    "label-sm": "0.625rem"
   },
   "weights": {
     "regular": "400",
-    "medium":  "500",
-    "bold":    "700",
-    "black":   "900"
+    "medium": "500",
+    "bold": "700",
+    "black": "900"
   },
   "rules": {
     "displayTracking": "-0.02em",
-    "labelTracking":   "0.1rem",
-    "badgeTracking":   "0.2em",
-    "displayCase":     "uppercase",
-    "displayStyle":    "normal",
-    "labelCase":       "uppercase",
-    "labelStyle":      "normal"
+    "labelTracking": "0.1rem",
+    "badgeTracking": "0.2em",
+    "displayCase": "uppercase",
+    "displayStyle": "normal",
+    "labelCase": "uppercase",
+    "labelStyle": "normal"
   }
 }

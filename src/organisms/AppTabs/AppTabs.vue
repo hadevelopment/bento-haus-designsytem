@@ -1,11 +1,5 @@
 <script setup lang="ts">
-import {
-  TabsContent,
-  TabsIndicator,
-  TabsList,
-  TabsRoot,
-  TabsTrigger,
-} from 'radix-vue'
+import { TabsContent, TabsIndicator, TabsList, TabsRoot, TabsTrigger } from 'radix-vue'
 
 interface TabItem {
   value: string
@@ -40,15 +34,10 @@ defineProps<{
     </TabsList>
     <div class="mt-12">
       <template v-for="item in items" :key="item.value">
-        <TabsContent
-          :value="item.value"
-          class="outline-none animate-in fade-in duration-500"
-        >
+        <TabsContent :value="item.value" class="outline-none animate-in fade-in duration-500">
           <slot :name="item.value" />
         </TabsContent>
       </template>
     </div>
   </TabsRoot>
 </template>
-
-
