@@ -12,14 +12,14 @@ import { cn } from '@/shared/lib/utils'
 import { MoreHorizontal, ChevronRight } from 'lucide-vue-next'
 
 interface AppDropdownProps {
-  label?: string;
+  label?: string
   items: Array<{
-      label: string;
-      value?: string;
-      icon?: any;
-      variant?: 'default' | 'danger';
-      onClick?: () => void;
-  }>;
+    label: string
+    value?: string
+    icon?: any
+    variant?: 'default' | 'danger'
+    onClick?: () => void
+  }>
 }
 
 const props = defineProps<AppDropdownProps>()
@@ -32,7 +32,7 @@ const props = defineProps<AppDropdownProps>()
       aria-label="Customise options"
     >
       <slot name="trigger">
-         <MoreHorizontal class="w-4 h-4" />
+        <MoreHorizontal class="w-4 h-4" />
       </slot>
     </DropdownMenuTrigger>
 
@@ -45,10 +45,12 @@ const props = defineProps<AppDropdownProps>()
           v-for="(item, index) in items"
           :key="index"
           @select="item.onClick"
-          :class="cn(
+          :class="
+            cn(
               'flex items-center justify-between p-3.5 text-xs font-black cursor-pointer outline-none transition-colors hover:bg-black hover:text-white',
-              item.variant === 'danger' && 'hover:bg-[#E61D23] text-[#E61D23] hover:text-white'
-          )"
+              item.variant === 'danger' && 'hover:bg-[#E61D23] text-[#E61D23] hover:text-white',
+            )
+          "
         >
           <div class="flex items-center gap-3">
             <component :is="item.icon" v-if="item.icon" class="w-4 h-4" />

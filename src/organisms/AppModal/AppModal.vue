@@ -42,13 +42,18 @@ defineProps<Props>()
           <DialogTitle class="text-4xl font-black uppercase italic tracking-tighter leading-none">
             {{ title || 'Protocol Execution' }}
           </DialogTitle>
-          <DialogDescription class="text-xs font-black uppercase tracking-widest opacity-40 leading-relaxed italic">
-            {{ description || 'Please verify the geometric alignment before proceeding with the system operation.' }}
+          <DialogDescription
+            class="text-xs font-black uppercase tracking-widest opacity-40 leading-relaxed italic"
+          >
+            {{
+              description ||
+              'Please verify the geometric alignment before proceeding with the system operation.'
+            }}
           </DialogDescription>
         </div>
-        
+
         <div class="py-4">
-            <slot />
+          <slot />
         </div>
 
         <div class="flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-4 gap-4">

@@ -8,12 +8,12 @@ export interface BauhausUIOptions {
 export const BauhausUI = {
   install: (app: App, options: BauhausUIOptions = {}) => {
     const prefix = options.prefix || ''
-    
+
     // Register all components globally
     Object.entries(components).forEach(([name, component]) => {
       app.component(`${prefix}${name}`, component)
     })
-  }
+  },
 }
 
 // Export individual components for treeshaking
