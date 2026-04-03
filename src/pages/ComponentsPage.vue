@@ -95,6 +95,10 @@ const route = useRoute()
                          <span class="text-[10px] font-black uppercase tracking-widest opacity-40">Destructive / Alert</span>
                          <AppButton intent="primary" class="bg-[#E61D23] border-0 w-full animate-pulse shadow-[8px_8px_0px_#000]">System Purge</AppButton>
                     </div>
+                    <div class="space-y-4">
+                         <span class="text-[10px] font-black uppercase tracking-widest opacity-40">Loading / Async</span>
+                         <AppButton intent="secondary" size="lg" loading class="w-full">Syncing Cluster</AppButton>
+                    </div>
                 </div>
             </AppCard>
 
