@@ -1,0 +1,3 @@
+## 2026-05-22 - [AppInput Accessibility and Icon Support]
+**Learning:** Modern Vue (3.5+) provides `useId()` for generating unique, stable IDs, which is essential for linking labels, inputs, and descriptive text (hints/errors) via ARIA attributes like `aria-describedby` in a way that is SSR-safe. Additionally, absolute positioning combined with `top-1/2` and `-translate-y-1/2` is the standard for centering icons in form fields while maintaining flexible layout.
+**Action:** Always use `useId()` for form components to ensure robust ARIA linkage. When adding icons to inputs, use a relative wrapper and adjust the input's padding to accommodate the absolute-positioned icon.
