@@ -1,0 +1,3 @@
+## 2025-05-15 - [Form Input Accessibility & Icon Support]
+**Learning:** Standardizing accessibility for form inputs requires consistent use of `useId` to link labels, inputs, and descriptive text (hints/errors). Using `aria-describedby` dynamically based on the visibility of hint or error elements is crucial for screen reader clarity.
+**Action:** Always use `useId()` for generating unique IDs, and bind them to labels (`for`) and inputs (`id`). Use `aria-describedby` with IDs for hint and error elements only when they are rendered. For icons in inputs, use absolute positioning with `pointer-events-none` and apply appropriate padding (e.g., `pl-10`) to the input to prevent overlap.
