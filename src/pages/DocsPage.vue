@@ -188,7 +188,7 @@ const dropdownItems = [
                         
                         <div v-if="comp.n === 'AppButton'" class="flex gap-4">
                             <AppButton intent="primary" size="lg">Initialize</AppButton>
-                            <AppButton intent="outline">Audit</AppButton>
+                            <AppButton intent="outline" loading>Audit</AppButton>
                         </div>
                         <div v-if="comp.n === 'AppBadge'" class="flex gap-4">
                             <AppBadge variant="destructive">Alert</AppBadge>
