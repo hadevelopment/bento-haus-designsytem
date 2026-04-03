@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useId, type Component } from 'vue'
 import { cn } from '@/shared/lib/utils'
 
 /**
@@ -21,6 +22,7 @@ interface AppInputProps {
     hint?: string;
     error?: string;
     disabled?: boolean;
+    leftIcon?: Component;
     class?: any;
 }
 
@@ -32,6 +34,14 @@ const props = withDefaults(defineProps<AppInputProps>(), {
 const emit = defineEmits<{
     'update:modelValue': [value: string]
 }>()
+
+defineOptions({
+    inheritAttrs: false
+})
+
+const id = useId()
+const hintId = `${id}-hint`
+const errorId = `${id}-error`
 </script>
 
 <template>
@@ -40,34 +50,53 @@ const emit = defineEmits<{
         <!-- Bauhaus Label: uppercase, tracked, architectural -->
         <label
             v-if="label"
-            class="text-[10px] font-black uppercase tracking-[0.1rem] text-on-surface-variant"
+            :for="id"
+            class="text-[10px] font-black uppercase tracking-[0.1rem] text-on-surface-variant cursor-pointer"
         >
             {{ label }}
         </label>
 
-        <!-- Input: filled surface, no borders, ghost focus ring -->
-        <input
-            :type="type"
-            :placeholder="placeholder"
-            :value="modelValue"
-            :disabled="disabled"
-            @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
-            :class="cn(
-                'w-full bg-surface-container-high px-4 py-3',
-                'text-sm font-medium text-on-surface uppercase tracking-wide',
-                'placeholder:text-on-surface-variant/40 placeholder:normal-case placeholder:tracking-normal',
-                'rounded-[var(--radius-md)]',
-                'outline-none',
-                'focus:ring-2 focus:ring-secondary/40 focus:bg-surface-container-lowest',
-                'transition-all duration-200',
-                'disabled:opacity-40 disabled:cursor-not-allowed',
-                error && 'bg-error-container/20 ring-2 ring-destructive/50 shadow-[0_4px_16px_rgba(186,26,26,0.12)]'
-            )"
-        />
+        <div class="relative flex items-center">
+            <!-- Functional Icon: Bauhaus blue/neutral, absolute positioning -->
+            <component
+                :is="leftIcon"
+                v-if="leftIcon"
+                class="absolute left-4 w-4 h-4 text-on-surface-variant/60 pointer-events-none"
+            />
+
+            <!-- Input: filled surface, no borders, ghost focus ring -->
+            <input
+                v-bind="$attrs"
+                :id="id"
+                :type="type"
+                :placeholder="placeholder"
+                :value="modelValue"
+                :disabled="disabled"
+                :aria-describedby="cn(
+                    hint && !error && hintId,
+                    error && errorId
+                ) || undefined"
+                :aria-invalid="!!error"
+                @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
+                :class="cn(
+                    'w-full bg-surface-container-high px-4 py-3',
+                    'text-sm font-medium text-on-surface uppercase tracking-wide',
+                    'placeholder:text-on-surface-variant/40 placeholder:normal-case placeholder:tracking-normal',
+                    'rounded-[var(--radius-md)]',
+                    'outline-none',
+                    'focus:ring-2 focus:ring-secondary/40 focus:bg-surface-container-lowest',
+                    'transition-all duration-200',
+                    'disabled:opacity-40 disabled:cursor-not-allowed',
+                    leftIcon && 'pl-10',
+                    error && 'bg-error-container/20 ring-2 ring-destructive/50 shadow-[0_4px_16px_rgba(186,26,26,0.12)]'
+                )"
+            />
+        </div>
 
         <!-- Hint text — muted, functional -->
         <span
             v-if="hint && !error"
+            :id="hintId"
             class="text-[10px] font-medium uppercase tracking-widest text-on-surface-variant/60"
         >
             {{ hint }}
@@ -76,6 +105,7 @@ const emit = defineEmits<{
         <!-- Error: Bauhaus Red, italic, definitive -->
         <span
             v-if="error"
+            :id="errorId"
             class="text-[10px] font-black uppercase tracking-widest text-destructive italic"
         >
             {{ error }}
