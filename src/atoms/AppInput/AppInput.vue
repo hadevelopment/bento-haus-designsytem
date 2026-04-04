@@ -1,5 +1,10 @@
 <script setup lang="ts">
+import { useId } from 'vue'
 import { cn } from '@/shared/lib/utils'
+
+defineOptions({
+    inheritAttrs: false
+})
 
 /**
  * AppInput — Bauhaus-Bento Input Field
@@ -21,7 +26,7 @@ interface AppInputProps {
     hint?: string;
     error?: string;
     disabled?: boolean;
-    class?: any;
+    class?: string | Record<string, boolean> | (string | Record<string, boolean>)[];
 }
 
 const props = withDefaults(defineProps<AppInputProps>(), {
@@ -32,14 +37,19 @@ const props = withDefaults(defineProps<AppInputProps>(), {
 const emit = defineEmits<{
     'update:modelValue': [value: string]
 }>()
+
+const id = useId()
+const hintId = `${id}-hint`
+const errorId = `${id}-error`
 </script>
 
 <template>
-    <div :class="cn('flex flex-col gap-2 w-full', $props.class)">
+    <div :class="cn('flex flex-col gap-2 w-full', props.class)">
 
         <!-- Bauhaus Label: uppercase, tracked, architectural -->
         <label
             v-if="label"
+            :for="id"
             class="text-[10px] font-black uppercase tracking-[0.1rem] text-on-surface-variant"
         >
             {{ label }}
@@ -47,10 +57,14 @@ const emit = defineEmits<{
 
         <!-- Input: filled surface, no borders, ghost focus ring -->
         <input
+            :id="id"
+            v-bind="$attrs"
             :type="type"
             :placeholder="placeholder"
             :value="modelValue"
             :disabled="disabled"
+            :aria-describedby="error ? errorId : (hint ? hintId : undefined)"
+            :aria-invalid="!!error"
             @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
             :class="cn(
                 'w-full bg-surface-container-high px-4 py-3',
@@ -68,6 +82,7 @@ const emit = defineEmits<{
         <!-- Hint text — muted, functional -->
         <span
             v-if="hint && !error"
+            :id="hintId"
             class="text-[10px] font-medium uppercase tracking-widest text-on-surface-variant/60"
         >
             {{ hint }}
@@ -76,6 +91,7 @@ const emit = defineEmits<{
         <!-- Error: Bauhaus Red, italic, definitive -->
         <span
             v-if="error"
+            :id="errorId"
             class="text-[10px] font-black uppercase tracking-widest text-destructive italic"
         >
             {{ error }}
