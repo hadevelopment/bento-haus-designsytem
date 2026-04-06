@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
+import { Loader2 } from 'lucide-vue-next'
 import { cn } from '@/shared/lib/utils'
 
 import { buttonVariants, type AppButtonProps } from './AppButton.types'
 
-const props = withDefaults(defineProps<AppButtonProps>(), {
+const props = withDefaults(defineProps<AppButtonProps & { class?: string | Record<string, boolean> | (string | Record<string, boolean>)[] }>(), {
     intent: 'primary',
     size: 'md',
     loading: false,
@@ -16,7 +17,7 @@ const buttonClasses = computed(() => {
     return cn(buttonVariants({ 
         intent: props.intent, 
         size: props.size 
-    }), (props as any).class)
+    }), props.class)
 })
 </script>
 
@@ -28,23 +29,11 @@ const buttonClasses = computed(() => {
         :href="href"
         :class="buttonClasses"
         :disabled="disabled || loading"
+        :aria-busy="loading"
     >
-        <span v-if="loading" class="loading-spinner">...</span>
-        <component :is="leftIcon" v-if="leftIcon && !loading" class="icon-left" />
+        <Loader2 v-if="loading" class="h-4 w-4 animate-spin" />
+        <component :is="leftIcon" v-if="leftIcon && !loading" />
         <slot />
-        <component :is="rightIcon" v-if="rightIcon" class="icon-right" />
+        <component :is="rightIcon" v-if="rightIcon && !loading" />
     </component>
 </template>
-
-<style scoped>
-/* Keeping some basic styles for the component's internal elements if needed */
-.loading-spinner {
-    margin-right: 0.5rem;
-}
-.icon-left {
-    margin-right: 0.5rem;
-}
-.icon-right {
-    margin-left: 0.5rem;
-}
-</style>
