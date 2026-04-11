@@ -26,7 +26,9 @@ import {
   Layout,
   Terminal,
   ShieldCheck,
-  Bot
+  Bot,
+  Search,
+  Command
 } from 'lucide-vue-next'
 import { useRoute } from 'vue-router'
 
@@ -78,6 +80,10 @@ const route = useRoute()
                         <AppButton intent="primary" size="lg" :rightIcon="ArrowRight" class="w-full">Initialize</AppButton>
                     </div>
                     <div class="space-y-4">
+                        <span class="text-[10px] font-black uppercase tracking-widest opacity-40">Loading State</span>
+                        <AppButton intent="primary" size="lg" loading class="w-full">Initialize</AppButton>
+                    </div>
+                    <div class="space-y-4">
                         <span class="text-[10px] font-black uppercase tracking-widest opacity-40">Outline / Hollow</span>
                         <AppButton intent="outline" size="lg" class="w-full">Audit Node</AppButton>
                     </div>
@@ -105,6 +111,8 @@ const route = useRoute()
                          <h4 class="text-3xl font-black uppercase italic tracking-tighter border-b-2 border-primary/10 pb-4">Data Entry</h4>
                          <AppInput label="Identity Code" placeholder="V-01-XXXX-2026" :leftIcon="ShieldCheck" />
                          <AppInput label="AI Prompt" placeholder="IA System Command.." :leftIcon="Sparkles" />
+                         <AppInput label="Search Hub" placeholder="Search parameters..." :leftIcon="Search" :rightIcon="Command" hint="Enter command to search" />
+                         <AppInput label="Validation Node" placeholder="Invalid data..." :leftIcon="ShieldCheck" error="Node authentication failed" />
                     </div>
                     <AppModal title="System Configuration" trigger-text="Execute Overlays" trigger-variant="outline" class="mt-8 border-4 border-primary font-black uppercase">
                         <div class="py-12 space-y-8">
