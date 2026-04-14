@@ -16,7 +16,7 @@ const buttonClasses = computed(() => {
     return cn(buttonVariants({ 
         intent: props.intent, 
         size: props.size 
-    }), (props as any).class)
+    }), (props as unknown as { class?: string }).class)
 })
 </script>
 
