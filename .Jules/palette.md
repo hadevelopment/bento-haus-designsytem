@@ -1,0 +1,3 @@
+## 2025-05-15 - Accessible Input & Icon Integration
+**Learning:** Standardized accessibility patterns in this codebase require linking labels via `id`/`for`, associating hint/error text via `aria-describedby`, and setting `aria-invalid` based on error state. For icon integration, using absolute positioning with `top-1/2 -translate-y-1/2` and `pointer-events-none` ensures consistent layout across the design system.
+**Action:** Always use `useId()` for generating unique IDs for form elements and manually bind `$attrs` to internal interactive elements when using `inheritAttrs: false` to maintain accessibility while allowing flexible styling on the wrapper.
