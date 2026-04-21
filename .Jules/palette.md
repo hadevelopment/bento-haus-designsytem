@@ -1,0 +1,3 @@
+## 2025-05-15 - Attribute Inheritance in Wrapped Components
+**Learning:** When implementing `inheritAttrs: false` in Vue components that wrap an internal interactive element (like a native input), any attribute explicitly defined as a prop (like `class` or `style`) is excluded from `$attrs`.
+**Action:** Always define `class` as a prop and manually bind it to the root wrapper when using `inheritAttrs: false` to ensure external layout styles are not lost. Additionally, always place `:id` after `v-bind="$attrs"` to ensure the internally generated unique ID takes precedence for accessibility linkages.
