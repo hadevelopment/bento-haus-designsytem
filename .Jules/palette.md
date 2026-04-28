@@ -1,0 +1,3 @@
+## 2025-05-14 - Robust ARIA Linkage and Icon Support in AppInput
+**Learning:** Implementing `useId()` (Vue 3.5+) alongside `inheritAttrs: false` allows for a robust accessibility pattern where labels, inputs, and descriptive texts (hints/errors) are reliably linked without manual ID collisions. This also enables complex internal layouts (like absolute-positioned icons) by delegating attributes specifically to the interactive element.
+**Action:** Use the `useId` + derived ID pattern for all form atoms, and ensure `aria-describedby` dynamically switches between hints and errors to maintain screen reader clarity.
