@@ -26,7 +26,8 @@ import {
   Layout,
   Terminal,
   ShieldCheck,
-  Bot
+  Bot,
+  AlertCircle
 } from 'lucide-vue-next'
 import { useRoute } from 'vue-router'
 
@@ -95,6 +96,10 @@ const route = useRoute()
                          <span class="text-[10px] font-black uppercase tracking-widest opacity-40">Destructive / Alert</span>
                          <AppButton intent="primary" class="bg-[#E61D23] border-0 w-full animate-pulse shadow-[8px_8px_0px_#000]">System Purge</AppButton>
                     </div>
+                    <div class="space-y-4">
+                         <span class="text-[10px] font-black uppercase tracking-widest opacity-40">Loading / Async</span>
+                         <AppButton loading class="w-full">Processing</AppButton>
+                    </div>
                 </div>
             </AppCard>
 
@@ -103,8 +108,9 @@ const route = useRoute()
                 <AppCard class="p-12 space-y-8 border-8 border-primary md:h-full flex flex-col justify-between">
                     <div class="space-y-8">
                          <h4 class="text-3xl font-black uppercase italic tracking-tighter border-b-2 border-primary/10 pb-4">Data Entry</h4>
-                         <AppInput label="Identity Code" placeholder="V-01-XXXX-2026" :leftIcon="ShieldCheck" />
-                         <AppInput label="AI Prompt" placeholder="IA System Command.." :leftIcon="Sparkles" />
+                         <AppInput label="Identity Code" placeholder="V-01-XXXX-2026" :leftIcon="ShieldCheck" hint="Enter your system ID" />
+                         <AppInput label="AI Prompt" placeholder="IA System Command.." :leftIcon="Sparkles" :rightIcon="Zap" />
+                         <AppInput label="Terminal Error" placeholder="System Failure.." :leftIcon="AlertCircle" error="Geometric alignment failed" />
                     </div>
                     <AppModal title="System Configuration" trigger-text="Execute Overlays" trigger-variant="outline" class="mt-8 border-4 border-primary font-black uppercase">
                         <div class="py-12 space-y-8">

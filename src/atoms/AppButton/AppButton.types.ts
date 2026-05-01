@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority'
+import type { Component } from 'vue'
 
 /**
  * AppButton Variants — Bauhaus-Bento Principle
@@ -119,6 +120,6 @@ export interface AppButtonProps {
     href?:      string;            // External link
     loading?:   boolean;           // Loading state
     disabled?:  boolean;           // Disabled state
-    leftIcon?:  any;               // Lucide / any component icon
-    rightIcon?:  any;              // Lucide / any component icon
+    leftIcon?:  Component;         // Lucide / any component icon
+    rightIcon?: Component;         // Lucide / any component icon
 }
