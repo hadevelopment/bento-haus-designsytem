@@ -1,0 +1,3 @@
+## 2025-05-22 - [AppInput & AppButton Accessibility & UX]
+**Learning:** For components wrapping native input elements, using `inheritAttrs: false` is critical to ensure that attributes like `name`, `autocomplete`, or custom `data-*` tags are delegated to the interactive element rather than the layout wrapper. Combining this with Vue 3.5's `useId()` allows for robust, accessible linkages (label-to-input and state-to-input via `aria-describedby`) without manual ID management.
+**Action:** Always disable attribute inheritance on wrapped inputs and use `useId()` to generate unique, stable IDs for ARIA associations. Standardize async feedback using `aria-busy` and animated icons for a more polished feel.
