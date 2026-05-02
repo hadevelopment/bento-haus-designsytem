@@ -1,0 +1,3 @@
+## 2025-03-24 - [AppInput Accessibility & Iconography]
+**Learning:** In a design system with complex wrapper structures (like Bauhaus-Bento), setting `inheritAttrs: false` is critical to ensure that attributes like `required` or `type` land on the interactive `<input>` rather than the root `<div>`. Furthermore, using Vue 3.5's `useId()` provides stable, SSR-safe IDs for ARIA linkages.
+**Action:** Always use `inheritAttrs: false` for form components and delegate `$attrs` to the internal input element. Use `useId()` to link labels and descriptive text (hints/errors) to ensure screen reader accessibility.
