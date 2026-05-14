@@ -1,0 +1,3 @@
+## 2025-05-15 - Bauhaus ARIA Linkage Patterns
+**Learning:** In a Bauhaus-inspired design system with 'ghost borders' and filled surfaces, proper ARIA linkage is critical because visual boundaries are defined by tonal differences rather than lines. Automated ID generation ensures that subtle visual states (like focus or errors) are correctly communicated to assistive technologies.
+**Action:** Use `useId()` to generate consistent internal IDs for labels, inputs, hints, and error messages. Prioritize `aria-describedby` for error messages over hints to reduce screen reader clutter while maintaining semantic clarity.
