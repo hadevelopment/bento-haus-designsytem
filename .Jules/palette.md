@@ -1,0 +1,3 @@
+## 2025-05-15 - Standardizing AppButton Loading States and Accessibility
+**Learning:** In a Bauhaus-inspired design system where "ghost borders" and filled surfaces are key, interactive elements must communicate their state clearly via both visual and semantic cues. The `aria-busy` attribute, combined with animated loaders and consistent icon hiding, ensures that the UX remains predictable and accessible during asynchronous operations.
+**Action:** When implementing or updating buttons, always use `Loader2` for loading states, set `aria-busy`, and hide decorative icons to maintain focus and follow established accessibility patterns.
