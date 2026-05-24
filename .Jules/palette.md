@@ -1,0 +1,3 @@
+## 2025-05-14 - Accessible Input Pattern with Icons
+**Learning:** In a Bauhaus-inspired design system where visual boundaries are defined by tonal differences rather than lines, proper ARIA linkage and clear error states are critical for accessibility. When adding icons to a wrapped input, manually delegating `$attrs` and using `useId` for stable ID generation ensures the component remains functional and accessible across SSR and client-side rendering. Prioritizing the error message in `aria-describedby` prevents screen reader clutter.
+**Action:** Always use `useId` for form components and ensure `inheritAttrs: false` is set when using wrapper elements to maintain a clean DOM and proper attribute delegation.
