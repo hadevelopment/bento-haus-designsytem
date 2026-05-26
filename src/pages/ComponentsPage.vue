@@ -78,6 +78,10 @@ const route = useRoute()
                         <AppButton intent="primary" size="lg" :rightIcon="ArrowRight" class="w-full">Initialize</AppButton>
                     </div>
                     <div class="space-y-4">
+                        <span class="text-[10px] font-black uppercase tracking-widest opacity-40">Loading State</span>
+                        <AppButton intent="primary" size="lg" loading :leftIcon="Plus" :rightIcon="ArrowRight" class="w-full">Processing</AppButton>
+                    </div>
+                    <div class="space-y-4">
                         <span class="text-[10px] font-black uppercase tracking-widest opacity-40">Outline / Hollow</span>
                         <AppButton intent="outline" size="lg" class="w-full">Audit Node</AppButton>
                     </div>
