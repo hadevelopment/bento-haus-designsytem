@@ -121,4 +121,5 @@ export interface AppButtonProps {
     disabled?:  boolean;           // Disabled state
     leftIcon?:  any;               // Lucide / any component icon
     rightIcon?:  any;              // Lucide / any component icon
+    class?:     string | Record<string, boolean> | (string | Record<string, boolean>)[];
 }
