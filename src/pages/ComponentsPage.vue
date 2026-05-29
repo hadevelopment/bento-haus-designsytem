@@ -104,7 +104,7 @@ const route = useRoute()
                     <div class="space-y-8">
                          <h4 class="text-3xl font-black uppercase italic tracking-tighter border-b-2 border-primary/10 pb-4">Data Entry</h4>
                          <AppInput label="Identity Code" placeholder="V-01-XXXX-2026" :leftIcon="ShieldCheck" />
-                         <AppInput label="AI Prompt" placeholder="IA System Command.." :leftIcon="Sparkles" />
+                         <AppInput label="AI Prompt" placeholder="IA System Command.." :leftIcon="Sparkles" :rightIcon="Zap" />
                     </div>
                     <AppModal title="System Configuration" trigger-text="Execute Overlays" trigger-variant="outline" class="mt-8 border-4 border-primary font-black uppercase">
                         <div class="py-12 space-y-8">
