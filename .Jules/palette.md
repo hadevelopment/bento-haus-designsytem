@@ -1,0 +1,3 @@
+## 2025-05-14 - Input Icon Integration
+**Learning:** In a Bauhaus-inspired design system where visual boundaries are tonal (filled surfaces) rather than lined, icons serve as critical "anchor points" for the eye. Adding `leftIcon` and `rightIcon` support to `AppInput` while maintaining a `group-focus-within` relationship ensures that the interactive feedback is holistic—the icon color shift reinforces the "ghost border" focus ring without adding unnecessary visual weight.
+**Action:** When implementing icons in form components, always use `aria-hidden="true"` and `pointer-events-none` for decorative icons, and ensure horizontal padding dynamically adjusts to prevent text overlap with the absolute-positioned glyphs.
