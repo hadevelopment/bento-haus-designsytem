@@ -60,7 +60,7 @@ const route = useRoute()
       </p>
     </header>
 
-    <AppTabs :items="categories" default-value="interaction">
+    <AppTabs :items="categories" default-value="interaction" label="Component gallery categories">
       
       <!-- Interaction Nodes (Buttons, Inputs, Modals) -->
       <template #interaction>
