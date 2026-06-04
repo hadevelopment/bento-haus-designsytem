@@ -15,6 +15,7 @@ interface TabItem {
 defineProps<{
   items: TabItem[]
   defaultValue?: string
+  label?: string
 }>()
 </script>
 
@@ -22,7 +23,7 @@ defineProps<{
   <TabsRoot :defaultValue="defaultValue || items[0]?.value" class="flex flex-col w-full">
     <TabsList
       class="relative flex shrink-0 border-b-4 border-primary"
-      aria-label="Manage your account"
+      :aria-label="label"
     >
       <TabsIndicator
         class="absolute bottom-[-4px] left-0 h-1 w-[--radix-tabs-indicator-size] translate-x-[--radix-tabs-indicator-position] rounded-full transition-[width,transform] duration-300"
