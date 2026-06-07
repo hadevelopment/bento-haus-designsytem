@@ -1,0 +1,3 @@
+## 2026-06-07 - AppInput Accessibility and Icon Support
+**Learning:** In a Bauhaus-inspired design system where visual boundaries are tonal rather than lined, explicit ARIA linkage (label-to-input and input-to-error/hint linkage) is critical for assistive technologies to navigate the semantic 'negative space' correctly. Using Vue 3.5's `useId()` ensures stable and unique IDs for these linkages.
+**Action:** Always implement `useId()` for form components and ensure `aria-describedby` prioritizes critical feedback (errors) over general instructions (hints) to avoid burying vital information for screen reader users.
