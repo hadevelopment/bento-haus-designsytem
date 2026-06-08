@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useId, computed } from 'vue'
 import { cn } from '@/shared/lib/utils'
 
 /**
@@ -21,7 +22,8 @@ interface AppInputProps {
     hint?: string;
     error?: string;
     disabled?: boolean;
-    class?: any;
+    class?: string | Record<string, boolean> | (string | Record<string, boolean>)[];
+    leftIcon?: any;
 }
 
 const props = withDefaults(defineProps<AppInputProps>(), {
@@ -32,54 +34,31 @@ const props = withDefaults(defineProps<AppInputProps>(), {
 const emit = defineEmits<{
     'update:modelValue': [value: string]
 }>()
+
+const inputId = useId()
+const hintId = `${inputId}-hint`
+const errorId = `${inputId}-error`
+
+const ariaDescribedBy = computed(() => {
+    if (props.error) return errorId
+    if (props.hint) return hintId
+    return undefined
+})
 </script>
 
 <template>
-    <div :class="cn('flex flex-col gap-2 w-full', $props.class)">
-
-        <!-- Bauhaus Label: uppercase, tracked, architectural -->
-        <label
-            v-if="label"
-            class="text-[10px] font-black uppercase tracking-[0.1rem] text-on-surface-variant"
-        >
+    <div :class="cn('flex flex-col gap-2 w-full group', $props.class)">
+        <label v-if="label" :for="inputId" class="text-[10px] font-black uppercase tracking-[0.1rem] text-on-surface-variant">
             {{ label }}
         </label>
 
-        <!-- Input: filled surface, no borders, ghost focus ring -->
-        <input
-            :type="type"
-            :placeholder="placeholder"
-            :value="modelValue"
-            :disabled="disabled"
-            @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
-            :class="cn(
-                'w-full bg-surface-container-high px-4 py-3',
-                'text-sm font-medium text-on-surface uppercase tracking-wide',
-                'placeholder:text-on-surface-variant/40 placeholder:normal-case placeholder:tracking-normal',
-                'rounded-[var(--radius-md)]',
-                'outline-none',
-                'focus:ring-2 focus:ring-secondary/40 focus:bg-surface-container-lowest',
-                'transition-all duration-200',
-                'disabled:opacity-40 disabled:cursor-not-allowed',
-                error && 'bg-error-container/20 ring-2 ring-destructive/50 shadow-[0_4px_16px_rgba(186,26,26,0.12)]'
-            )"
-        />
+        <div class="relative">
+            <component :is="leftIcon" v-if="leftIcon" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-on-surface-variant/40 group-focus-within:text-secondary/60 transition-colors pointer-events-none" aria-hidden="true" />
 
-        <!-- Hint text — muted, functional -->
-        <span
-            v-if="hint && !error"
-            class="text-[10px] font-medium uppercase tracking-widest text-on-surface-variant/60"
-        >
-            {{ hint }}
-        </span>
+            <input :id="inputId" :type="type" :placeholder="placeholder" :value="modelValue" :disabled="disabled" :aria-invalid="!!error" :aria-describedby="ariaDescribedBy" @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)" :class="cn('w-full bg-surface-container-high py-3 text-sm font-medium text-on-surface uppercase tracking-wide placeholder:text-on-surface-variant/40 placeholder:normal-case placeholder:tracking-normal rounded-[var(--radius-md)] outline-none focus:ring-2 focus:ring-secondary/40 focus:bg-surface-container-lowest transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed', leftIcon ? 'pl-10' : 'pl-4', 'pr-4', error && 'bg-error-container/20 ring-2 ring-destructive/50 shadow-[0_4px_16px_rgba(186,26,26,0.12)]')" />
+        </div>
 
-        <!-- Error: Bauhaus Red, italic, definitive -->
-        <span
-            v-if="error"
-            class="text-[10px] font-black uppercase tracking-widest text-destructive italic"
-        >
-            {{ error }}
-        </span>
-
+        <span v-if="hint && !error" :id="hintId" class="text-[10px] font-medium uppercase tracking-widest text-on-surface-variant/60">{{ hint }}</span>
+        <span v-if="error" :id="errorId" class="text-[10px] font-black uppercase tracking-widest text-destructive italic">{{ error }}</span>
     </div>
 </template>
