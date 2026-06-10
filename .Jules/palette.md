@@ -1,0 +1,3 @@
+## 2025-05-15 - Bauhaus ARIA Semantic Linkage
+**Learning:** In a Bauhaus-inspired design system with 'ghost borders' and filled surfaces, proper ARIA linkage and clear error states are critical because visual boundaries are defined by tonal differences rather than lines. Accessible labels and descriptions provide the necessary semantic structure that visual 'negative space' might otherwise obscure for assistive technologies.
+**Action:** Always use `useId()` (Vue 3.5+) to generate stable, unique IDs for programmatic linkage between labels (via `for`), inputs (via `id`), and descriptions/errors (via `aria-describedby`). Prioritize `error` over `hint` in `aria-describedby` when a validation error is present to ensure critical feedback is immediate.
