@@ -1,0 +1,3 @@
+## 2025-05-15 - Accessible Form Component Pattern
+**Learning:** In a Bauhaus-inspired design system where visual boundaries are tonal rather than lined, explicit ARIA linkage (label-to-input and input-to-error/hint linkage) is critical for assistive technologies to navigate the semantic 'negative space' correctly. Using `useId()` ensures stable, unique IDs across renders, and `inheritAttrs: false` allows for clean attribute delegation to the interactive element while keeping the wrapper clean.
+**Action:** Always use `useId()` to generate unique IDs for ARIA linkage in form components and implement `inheritAttrs: false` to manually bind `$attrs` to the internal interactive element.
