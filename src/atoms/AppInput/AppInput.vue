@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useId } from 'vue'
 import { cn } from '@/shared/lib/utils'
 
 /**
@@ -21,13 +22,21 @@ interface AppInputProps {
     hint?: string;
     error?: string;
     disabled?: boolean;
-    class?: any;
+    class?: string | Record<string, boolean> | (string | Record<string, boolean>)[];
 }
 
-const props = withDefaults(defineProps<AppInputProps>(), {
+defineOptions({
+    inheritAttrs: false
+})
+
+withDefaults(defineProps<AppInputProps>(), {
     type: 'text',
     disabled: false,
 })
+
+const inputId = useId()
+const hintId = useId()
+const errorId = useId()
 
 const emit = defineEmits<{
     'update:modelValue': [value: string]
@@ -35,22 +44,30 @@ const emit = defineEmits<{
 </script>
 
 <template>
-    <div :class="cn('flex flex-col gap-2 w-full', $props.class)">
+    <div
+        :class="cn('flex flex-col gap-2 w-full', $props.class)"
+        :style="($attrs.style as any)"
+    >
 
         <!-- Bauhaus Label: uppercase, tracked, architectural -->
         <label
             v-if="label"
-            class="text-[10px] font-black uppercase tracking-[0.1rem] text-on-surface-variant"
+            :for="inputId"
+            class="text-[10px] font-black uppercase tracking-[0.1rem] text-on-surface-variant cursor-pointer"
         >
             {{ label }}
         </label>
 
         <!-- Input: filled surface, no borders, ghost focus ring -->
         <input
+            v-bind="{ ...$attrs, class: undefined, style: undefined }"
+            :id="inputId"
             :type="type"
             :placeholder="placeholder"
             :value="modelValue"
             :disabled="disabled"
+            :aria-invalid="!!error"
+            :aria-describedby="error ? errorId : (hint ? hintId : undefined)"
             @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
             :class="cn(
                 'w-full bg-surface-container-high px-4 py-3',
@@ -67,7 +84,9 @@ const emit = defineEmits<{
 
         <!-- Hint text — muted, functional -->
         <span
-            v-if="hint && !error"
+            v-if="hint"
+            :id="hintId"
+            v-show="!error"
             class="text-[10px] font-medium uppercase tracking-widest text-on-surface-variant/60"
         >
             {{ hint }}
@@ -76,6 +95,7 @@ const emit = defineEmits<{
         <!-- Error: Bauhaus Red, italic, definitive -->
         <span
             v-if="error"
+            :id="errorId"
             class="text-[10px] font-black uppercase tracking-widest text-destructive italic"
         >
             {{ error }}
