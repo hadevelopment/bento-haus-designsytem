@@ -1,0 +1,3 @@
+## 2026-06-29 - [AppInput Inheritance and Attribute Binding]
+**Learning:** When using `inheritAttrs: false` in Vue 3 to bind attributes to a specific internal element (like an `<input>`), standard attributes like `class` and `style` are often lost on the wrapper unless manually handled. Specifically, `class` must be accessed via props if defined there, and `style` must be manually bound to the intended element (usually the root wrapper) to avoid regressions in consumer flexibility.
+**Action:** Always manually bind `$attrs.style` to the root element and use the `class` prop (merged with internal classes) on the root when `inheritAttrs: false` is active.
