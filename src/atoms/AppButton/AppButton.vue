@@ -16,7 +16,7 @@ const buttonClasses = computed(() => {
     return cn(buttonVariants({ 
         intent: props.intent, 
         size: props.size 
-    }), (props as any).class)
+    }), props.class)
 })
 </script>
 
@@ -28,11 +28,12 @@ const buttonClasses = computed(() => {
         :href="href"
         :class="buttonClasses"
         :disabled="disabled || loading"
+        :aria-busy="loading"
     >
         <span v-if="loading" class="loading-spinner">...</span>
         <component :is="leftIcon" v-if="leftIcon && !loading" class="icon-left" />
         <slot />
-        <component :is="rightIcon" v-if="rightIcon" class="icon-right" />
+        <component :is="rightIcon" v-if="rightIcon && !loading" class="icon-right" />
     </component>
 </template>
 
