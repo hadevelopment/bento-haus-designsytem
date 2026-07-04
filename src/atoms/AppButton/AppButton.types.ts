@@ -112,6 +112,10 @@ export const buttonVariants = cva(
 export type ButtonIntent = VariantProps<typeof buttonVariants>['intent']
 export type ButtonSize   = VariantProps<typeof buttonVariants>['size']
 
+import type { Component } from 'vue'
+
+import type { HTMLAttributes } from 'vue'
+
 export interface AppButtonProps {
     intent?:    ButtonIntent;
     size?:      ButtonSize;
@@ -119,6 +123,8 @@ export interface AppButtonProps {
     href?:      string;            // External link
     loading?:   boolean;           // Loading state
     disabled?:  boolean;           // Disabled state
-    leftIcon?:  any;               // Lucide / any component icon
-    rightIcon?:  any;              // Lucide / any component icon
+    leftIcon?:  Component;         // Lucide / any component icon
+    rightIcon?: Component;         // Lucide / any component icon
+    class?:     HTMLAttributes['class'];
+    style?:     HTMLAttributes['style'];
 }
