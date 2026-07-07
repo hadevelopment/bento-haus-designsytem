@@ -1,0 +1,3 @@
+## 2025-05-15 - [Accessible Bauhaus Input]
+**Learning:** In a Bauhaus-inspired design system where visual boundaries are tonal rather than lined, explicit ARIA linkage (label-to-input and input-to-error/hint linkage) is critical for assistive technologies to navigate the semantic 'negative space' correctly. Additionally, using `inheritAttrs: false` in Vue 3.5 allows for precise control over which attributes target the wrapper (styles/classes) vs. the interactive element (standard HTML attributes).
+**Action:** Always use `useId()` for programmatic linkage in form atoms and ensure `inheritAttrs: false` is used when a component has a wrapper to prevent attribute fallthrough to non-interactive elements.
